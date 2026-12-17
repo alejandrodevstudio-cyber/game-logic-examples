@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ALEDEV Number Challenge session dashboard">
+    <title>Number Challenge 2.2 | ALEDEV</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="./index.html" aria-label="ALEDEV Number Challenge home">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9v14l-13 7L3 23V9Z"/><path d="m10 21 6-12 6 12M12 17h8"/></svg>
+                <span><strong>ALEDEV</strong><small>Developer Studio</small></span>
+            </a>
+            <span class="project-label">Interactive Lab / Number Challenge 2.2</span>
+        </header>
+
+        <main>
+            <section id="setup-view" class="view setup-view" aria-labelledby="setup-title">
+                <div class="setup-heading">
+                    <p class="eyebrow">Session configuration</p>
+                    <h1 id="setup-title">Configure your challenge</h1>
+                    <p>Choose a play mode and challenge protocol. The countdown begins only when you start the session.</p>
+                </div>
+                <div class="setup-grid">
+                    <fieldset class="panel setup-panel">
+                        <legend>Play mode</legend>
+                        <label class="mode-card"><input type="radio" name="mode" value="single" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span class="radio-mark"></span><span><strong>Single Player</strong><small>One-player precision run</small></span></label>
+                        <label class="mode-card"><input type="radio" name="mode" value="competitive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.5-4 2.5-6 6-6s5.5 2 6 6M14 14c4 0 6 2 6.5 5"/></svg><span class="radio-mark"></span><span><strong>Two Players — Competitive</strong><small>Independent scores and turns</small></span></label>
+                        <label class="mode-card"><input type="radio" name="mode" value="cooperative"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.5-4 2.5-6 6-6 2 0 3.5.7 4.5 2M11.5 16c1-1.3 2.5-2 4.5-2 3.5 0 5.5 2 6 6"/></svg><span class="radio-mark"></span><span><strong>Two Players — Cooperative</strong><small>Shared score and objectives</small></span></label>
+                    </fieldset>
+                    <div class="panel setup-panel names-panel">
+                        <h2>Players</h2>
+                        <label id="player-one-field">Player 1 name<input id="player-one" value="Player 1" maxlength="24"></label>
+                        <label id="player-two-field" hidden>Player 2 name<input id="player-two" value="Player 2" maxlength="24"></label>
+                        <p id="name-error" class="form-error" role="alert"></p>
+                    </div>
+                    <fieldset class="panel setup-panel challenge-panel">
+                        <legend>Challenge protocol</legend>
+                        <label class="challenge-card"><input type="radio" name="challenge" value="quick" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 2-7 11h5l-1 9 7-12h-5Z"/></svg><span class="selection-check" aria-hidden="true">✓</span><span><strong>Quick Challenge</strong><small>60 seconds · 20 answers</small></span></label>
+                        <label class="challenge-card"><input type="radio" name="challenge" value="extended"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="selection-check" aria-hidden="true">✓</span><span><strong>Extended Challenge</strong><small>180 seconds · 75 answers</small></span></label>
+                        <label class="challenge-card"><input type="radio" name="challenge" value="endurance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4c0 4-2 7-5 7s-5-3-5-7Z"/><path d="M7 6H3v2c0 3 2 5 5 5M17 6h4v2c0 3-2 5-5 5M12 15v5M8 20h8"/></svg><span class="selection-check" aria-hidden="true">✓</span><span><strong>Endurance</strong><small>300 seconds · 100 answers</small></span></label>
+                    </fieldset>
+                </div>
+                <button id="start-challenge" class="primary-button setup-start" type="button">Start Challenge <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section id="game-view" class="view" hidden aria-labelledby="game-title">
+                <div class="game-heading">
+                    <div><p class="eyebrow">Live session</p><h1 id="game-title">Number Challenge</h1></div>
+                    <div class="session-controls">
+                        <button id="main-menu-button" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></svg>
+                            Main Menu
+                        </button>
+                        <button id="pause-resume" type="button">Pause</button>
+                        <button id="reset-session" type="button">Reset</button>
+                    </div>
+                </div>
+                <div class="dashboard">
+                    <section class="panel challenge-panel-main" aria-label="Arithmetic challenge">
+                        <div class="turn-strip">
+                            <span id="active-player" class="active-player">Player 1</span>
+                            <span id="next-player">Next: —</span>
+                            <span id="round-label">Round 1</span>
+                        </div>
+                        <div id="challenge" class="challenge" aria-live="polite">—</div>
+                        <form id="answer-form" class="answer-form">
+                            <label for="answer">Answer</label>
+                            <input id="answer" type="number" step="1" inputmode="numeric" autocomplete="off" disabled>
+                            <button id="submit-answer" type="submit" disabled>Submit Answer</button>
+                        </form>
+                        <p id="feedback" class="feedback" role="status" aria-live="polite">Ready to begin.</p>
+                    </section>
+                    <aside class="panel timer-panel" aria-label="Session timer">
+                        <svg class="timer-ring" viewBox="0 0 120 120" role="img" aria-labelledby="timer-title">
+                            <title id="timer-title">Session countdown</title>
+                            <circle class="timer-track" cx="60" cy="60" r="52"/>
+                            <circle id="timer-progress" class="timer-progress" cx="60" cy="60" r="52"/>
+                        </svg>
+                        <strong id="timer">01:00</strong>
+                        <span>remaining</span>
+                        <div class="timer-actions"><button id="start-live" type="button">Start</button></div>
+                    </aside>
+                    <section class="panel analytics-panel">
+                        <h2>Performance</h2>
+                        <div class="stat-grid">
+                            <div><span>Score</span><strong id="score">0</strong></div>
+                            <div><span>Streak</span><strong id="streak">0</strong></div>
+                            <div><span>Best streak</span><strong id="best-streak">0</strong></div>
+                            <div><span>Correct</span><strong id="correct">0</strong></div>
+                            <div><span>Incorrect</span><strong id="incorrect">0</strong></div>
+                            <div><span>Accuracy</span><strong id="accuracy">0%</strong></div>
+                        </div>
+                        <div class="difficulty"><div><span>Difficulty</span><strong id="difficulty">Beginner</strong></div><progress id="difficulty-progress" max="100" value="0"></progress></div>
+                        <div class="progress-label"><span>Session progress</span><strong id="action-counter">0 / 20</strong></div><progress id="session-progress" max="20" value="0"></progress>
+                    </section>
+                    <section class="panel achievements-panel">
+                        <div class="panel-heading"><h2>Achievements</h2><span id="achievement-count">0 / 6</span></div>
+                        <div id="achievements" class="achievements"></div>
+                    </section>
+                </section>
+                <section id="scoreboard" class="panel scoreboard" hidden aria-label="Competitive scoreboard"></section>
+            </section>
+
+            <section id="results-view" class="view" hidden aria-labelledby="results-title">
+                <div class="results-heading"><p class="eyebrow">Session report</p><h1 id="results-title">Challenge Complete</h1><p id="results-status">Final status</p></div>
+                <div id="results-content" class="results-grid">
+                    <section class="panel result-hero"><span>Final score</span><strong id="result-score">0</strong><small id="result-winner"></small></section>
+                    <section id="result-player-cards" class="result-player-cards"></section>
+                </div>
+                <section class="panel timeline-panel">
+                    <div class="panel-heading"><h2>Answer timeline</h2><div class="timeline-legend" aria-label="Timeline legend"><span><b class="timeline-key correct">✓</b> Correct</span><span><b class="timeline-key incorrect">×</b> Incorrect</span></div></div>
+                    <div id="answer-timeline" class="answer-timeline"></div>
+                </section>
+                <div class="result-actions"><button id="play-again" class="primary-button" type="button">Play Again</button><button id="return-menu" type="button">Return to Menu</button></div>
+            </section>
+        </main>
+    </div>
+    <div id="leave-modal" class="modal-backdrop" hidden>
+        <section class="leave-modal" role="dialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-message">
+            <div class="modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19Z"/><path d="M12 9v5M12 17v.5"/></svg>
+            </div>
+            <h2 id="leave-title">Leave current session?</h2>
+            <p id="leave-message">Your current progress will be lost. You can configure a new challenge from the main menu.</p>
+            <div class="modal-actions">
+                <button id="continue-playing" type="button">Continue Playing</button>
+                <button id="leave-session" class="danger-button" type="button">Leave Session</button>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
