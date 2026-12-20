@@ -20,12 +20,12 @@
   <g fill="#f0f4ff" font-family="Segoe UI, Arial" font-size="15">
     <rect x="78" y="271" width="290" height="70" rx="12" fill="#19243d" stroke="#344160"/>
     <text x="98" y="300" fill="#55e6e2" font-weight="700">08 CORE SYSTEMS</text>
-    <text x="98" y="326" fill="#a6b6d2">3 Player Modes · 164 Tests</text>
+    <text x="98" y="326" fill="#a6b6d2">3 Player Modes · 181 Tests</text>
     <rect x="386" y="271" width="290" height="70" rx="12" fill="#19243d" stroke="#344160"/>
     <text x="406" y="300" fill="#a78bfa" font-weight="700">03 PLAYER MODES</text>
     <text x="406" y="326" fill="#a6b6d2">JAVASCRIPT / HTML5 / CSS3</text>
     <rect x="694" y="271" width="428" height="70" rx="12" fill="#19243d" stroke="#344160"/>
     <text x="714" y="300" fill="#55e6e2" font-weight="700">DESIGN / BUILD / INTERACT / VALIDATE</text>
-    <text x="714" y="326" fill="#a6b6d2">NODE.JS / GITHUB ACTIONS</text>
+    <text x="714" y="326" fill="#a6b6d2">171 NATIVE + 10 BROWSER TESTS</text>
   </g>
 </svg>

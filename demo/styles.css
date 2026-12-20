@@ -74,3 +74,7 @@ progress{width:100%;height:7px;border:0;border-radius:8px;overflow:hidden}progre
 @media(max-width:900px){.dashboard{grid-template-columns:1fr}.challenge-panel-main,.timer-panel{min-height:unset}.timer-panel{min-height:280px}.challenge-panel-main{min-height:360px}.result-player-cards{grid-template-columns:1fr}}
 @media(max-width:620px){.session-controls{justify-content:flex-start}.modal-actions{flex-direction:column}.timeline-row{grid-template-columns:78px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.feedback.success,.feedback.error{animation:none}}
+
+/* 2.3 audit: keep long player names and narrow screens inside their panels. */
+fieldset,.setup-panel,.dashboard>*{min-width:0}.active-player,.scoreboard article,.result-player-name,.score-comparison div,#result-score{overflow-wrap:anywhere;min-width:0}.result-hero strong{font-size:clamp(2rem,6vw,4.5rem)}
+@media(max-width:620px){.game-heading{flex-wrap:wrap;gap:12px}.team-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.score-comparison{flex-wrap:wrap}.challenge{font-size:clamp(2rem,9vw,3.2rem)}}

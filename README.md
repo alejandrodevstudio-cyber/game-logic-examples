@@ -20,10 +20,13 @@ The repository contains eight reusable game systems coordinated by `GameEngine`,
 | --- | --- |
 | Core systems | 8 |
 | Player modes | 3 |
-| Automated tests | 164 successfully executed |
+| Unit and integration tests | 171 passed locally |
+| Browser tests (Chromium, including 2 axe checks) | 10 passed locally |
+| Total automated tests | 181 passed locally |
+| Runtime dependencies | 0 |
 | Challenge configurations | 3 |
 
-The test count is the result of the verified local run dated for this release preparation. The CI badge reports GitHub Actions workflow status after deployment; it does not claim remote CI success before a workflow run.
+The test counts reflect the local release-preparation runs on 20 December 2026. Browser tests include the two axe checks; these are not counted twice. The CI badge reports GitHub Actions workflow status after deployment; it does not claim remote CI success before a workflow run.
 
 ## Application features
 
@@ -40,7 +43,7 @@ One player receives an independent score, streak, statistics and achievements.
 
 ### Competitive multiplayer mode
 
-Two local players alternate turns with independent scores, streaks, accuracy and achievements. Equal final scores produce a draw. When time expires partway through a round, the interface discloses the incomplete round and competitive fairness policy.
+Two local players alternate turns with independent scores, streaks, accuracy and achievements. Equal final scores produce a draw. When a session ends with unequal turns, the interface discloses the incomplete round. All accepted answers count toward final scores.
 
 ### Cooperative multiplayer mode
 
@@ -100,6 +103,8 @@ flowchart LR
 ├── demo/
 ├── src/
 ├── tests/
+├── browser-tests/
+├── scripts/
 ├── notes/
 ├── .github/workflows/
 ├── game-logic-header.svg
@@ -118,10 +123,13 @@ python -m http.server 4173
 
 Open `http://localhost:4173/demo/` or, for the root redirect, `http://localhost:4173/`.
 
-Automated tests require Node.js 22 or newer:
+Development tools require Node.js 22.19.0 or newer (supported CI majors: 22, 24 and 26). Install locked development dependencies and Chromium before running the browser suite:
 
-```text
+```sh
+npm ci
 npm test
+npx playwright install chromium
+npm run test:e2e
 ```
 
 On Windows PowerShell, `npm.cmd test` can be used if npm command execution is restricted.
@@ -132,7 +140,7 @@ Tests use the Node.js native test runner and dependency injection for determinis
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes to `main`, pull requests targeting `main`, and manual workflow dispatch. The workflow tests Node.js 22, 24 and 26 with least-privilege read permission and fails if `npm test` fails.
+`.github/workflows/ci.yml` runs on pushes to `main`, pull requests targeting `main`, and manual workflow dispatch. The workflow tests Node.js 22, 24 and 26 with least-privilege read permission. A separate Chromium job on Node.js 24 runs the browser suite, including axe checks. Both jobs use `npm ci`.
 
 ## AI-assisted development workflow
 
@@ -141,10 +149,35 @@ The project used AI-assisted tooling for code exploration, implementation sugges
 ## Known limitations
 
 - Multiplayer is local to the same device; there is no online or backend service.
-- Browser-level verification depends on manual or externally available browser tooling.
+- Browser audit tests are available via npm run test:e2e after installing the development tools.
 - GitHub Actions status cannot be established locally before a workflow run on GitHub.
-- Timed-out browser sessions and every responsive viewport require manual confirmation.
+- Browser coverage is limited to tested scenarios and viewports.
 
 ## Technical learning outcomes
 
 The project demonstrates composition over inheritance, finite-state transitions, injectable timing/random dependencies, deterministic native-runner tests, cooperative and competitive result separation, accessible vanilla-browser UI patterns and static GitHub Pages deployment.
+
+## 2.3 audit
+
+See [audit notes](notes/audit-2.3.md).
+
+### Local Lighthouse results
+
+Lighthouse 13.9.1, 20 December 2026, local session setup page (`/demo/`).
+
+| Category | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic Browsing | 100 | 100 |
+
+These are local lab scores, not production guarantees or a full WCAG certification. To reproduce, start the local HTTP server above, then run in a second terminal:
+
+```sh
+npx lighthouse http://localhost:4173/demo/ --output=json --output-path=./lighthouse-mobile.json --chrome-flags="--headless" --quiet
+npx lighthouse http://localhost:4173/demo/ --preset=desktop --output=json --output-path=./lighthouse-desktop.json --chrome-flags="--headless" --quiet
+```
+
+Lighthouse requires a compatible Chrome installation. Generated reports are excluded from Git.

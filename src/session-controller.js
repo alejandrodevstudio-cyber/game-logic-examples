@@ -36,7 +36,7 @@ export class SessionController {
         if (!["single", "competitive", "cooperative"].includes(mode)) {
             throw new RangeError("Invalid play mode.");
         }
-        if (!CHALLENGES[challenge]) {
+        if (!Object.hasOwn(CHALLENGES, challenge)) {
             throw new RangeError("Invalid challenge.");
         }
         if (!Array.isArray(players) || players.length === 0) {
@@ -53,7 +53,7 @@ export class SessionController {
         if (names.some((name) => name === "")) {
             throw new RangeError("Player names cannot be empty.");
         }
-        if (new Set(names).size !== names.length) {
+        if (new Set(names.map(name => name.toLowerCase())).size !== names.length) {
             throw new RangeError("Player names must be unique.");
         }
 
@@ -175,8 +175,7 @@ export class SessionController {
         this.#roundActions.set(roundKey, round);
         const turn = this.#turns.nextTurn();
 
-        if (turn.round !== beforeRound) this.#generateChallenge();
-        else if (this.#config.mode !== "competitive" || this.#config.players.length === 1) this.#generateChallenge();
+        this.#generateChallenge();
 
         const totalActions = this.#totalActions();
         if (totalActions >= this.#config.targetActions) {
@@ -240,9 +239,8 @@ export class SessionController {
             progress: this.#difficulty.getProgress(),
             nextLevel: this.#difficulty.getNextLevel()
         };
-        const currentRound = this.#roundActions.get(this.#turns.getRound());
         const incompleteRound = this.#config.mode === "competitive" &&
-            state === "game_over" && (!currentRound || currentRound.players.size < 2);
+            (state === "game_over" || state === "completed") && this.#contributions.length % 2 !== 0;
         let winner = null;
         if (this.#config.mode === "competitive" && (state === "completed" || state === "game_over")) {
             const [first, second] = this.#config.players;
@@ -255,7 +253,7 @@ export class SessionController {
             state,
             mode: this.#config.mode,
             challenge: this.#challenge ? { ...this.#challenge } : null,
-            config: { ...this.#config },
+            config: { ...this.#config, players: [...this.#config.players] },
             players,
             currentPlayer: this.#turns.getCurrentPlayer(),
             nextPlayer: this.#turns.getNextPlayer(),

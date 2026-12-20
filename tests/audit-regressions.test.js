@@ -1,0 +1,11 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { escapeHtml } from "../src/html-escape.js";
+import { SessionController } from "../src/session-controller.js";
+test("HTML text and attributes escape special characters", () => assert.equal(escapeHtml(`<b title="a&b">'x'</b>`), "&lt;b title=&quot;a&amp;b&quot;&gt;&#39;x&#39;&lt;/b&gt;"));
+test("challenge names cannot resolve inherited properties", () => assert.throws(() => new SessionController({challenge:"constructor"}), RangeError));
+test("case-insensitive duplicate player names are rejected", () => assert.throws(() => new SessionController({mode:"competitive",players:["Ada","ada"]}), RangeError));
+test("configuration snapshots cannot mutate player names", () => { const s = new SessionController(); s.getSnapshot().config.players[0]="Other"; assert.equal(s.getSnapshot().players[0].name,"Player"); });
+test("expiration between complete rounds is not an incomplete round", () => { let now=0; const s=new SessionController({mode:"competitive",players:["Ada","Lin"],clock:()=>now}); s.start(); for(let i=0;i<2;i++){const x=s.getSnapshot();s.submitAnswer(x.currentPlayer,x.challenge.first+x.challenge.second);} now=60000; assert.equal(s.tick().incompleteRound,false); });
+test("odd competitive target discloses unequal turns", () => { const s=new SessionController({mode:"competitive",players:["Ada","Lin"],challenge:"extended",clock:()=>0});s.start(); for(let i=0;i<75;i++){const x=s.getSnapshot();s.submitAnswer(x.currentPlayer,x.challenge.first+x.challenge.second);} assert.equal(s.getSnapshot().incompleteRound,true); });
+test("competitive turns generate independent challenges",()=>{let i=0;const s=new SessionController({mode:"competitive",players:["Ada","Lin"],random:()=>[0,.1,.4,.6][i++%4]});s.start();const x=s.getSnapshot();s.submitAnswer(x.currentPlayer,x.challenge.first+x.challenge.second);assert.notDeepEqual(s.getSnapshot().challenge,x.challenge);});

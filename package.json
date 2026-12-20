@@ -1,14 +1,21 @@
 {
   "name": "game-logic-examples",
-  "version": "1.0.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Modular JavaScript game mechanics, state management and interactive systems with automated testing.",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/achievements.test.js tests/countdown-timer.test.js tests/difficulty-manager.test.js tests/game-engine.test.js tests/game-state.test.js tests/navigation-controller.test.js tests/presentation-helpers.test.js tests/randomisation.test.js tests/rule-validator.test.js tests/score-system.test.js tests/session-controller.test.js tests/turn-manager.test.js tests/audit-regressions.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
   },
   "author": "Aledev",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1"
   }
 }
